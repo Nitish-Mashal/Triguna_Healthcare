@@ -157,8 +157,8 @@ const SCHEMA_ID = "blood-test-list-schema";
 const bloodTestSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://trigunahealthcare.com",
-    "url": "https://trigunahealthcare.com",
+    "@id": "https://www.trigunahealthcare.com",
+    "url": "https://www.trigunahealthcare.com",
     "name": "Book Individual Blood Tests Online | Triguna Healthcare",
     "description":
         "Browse and book individual pathology lab tests online. Order specific diagnostic profiles including HbA1c, Thyroid Profile, Lipid Profile, and more with professional doorstep home sample collection across India.",
@@ -166,14 +166,14 @@ const bloodTestSchema = {
 
     "isPartOf": {
         "@type": "WebSite",
-        "@id": "https://trigunahealthcare.com",
-        "url": "https://trigunahealthcare.com",
+        "@id": "https://www.trigunahealthcare.com",
+        "url": "https://www.trigunahealthcare.com",
         "name": "Triguna Healthcare"
     },
 
     "about": {
         "@type": "Organization",
-        "@id": "https://trigunahealthcare.com#organization",
+        "@id": "https://www.trigunahealthcare.com#organization",
         "name": "Triguna Healthcare",
 
         "parentOrganization": {

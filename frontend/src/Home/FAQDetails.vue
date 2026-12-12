@@ -23,7 +23,9 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
+import { upsertJsonLd, removeJsonLd } from "@/composables/useSeo";
+import { faqPageSchema } from "@/seo/schema";
 
 const faqs = ref([
     {
@@ -57,4 +59,12 @@ const faqs = ref([
             "You can easily reschedule or cancel your appointment by contacting our support team via WhatsApp or phone at least 4 hours before the scheduled time.",
     },
 ]);
+
+onMounted(() => {
+    upsertJsonLd("faq-page-schema", faqPageSchema(faqs.value));
+});
+
+onUnmounted(() => {
+    removeJsonLd("faq-page-schema");
+});
 </script>
