@@ -1,0 +1,45 @@
+# Triguna Healthcare
+
+Triguna Healthcare is an official online partner of Thyrocare Technologies Limited. We provide blood tests, urine tests, full body health checkups, and doorstep sample collection across India, with a primary service area in Bangalore and Bengaluru.
+
+## Canonical entity
+- Name: Triguna Healthcare
+- Partner: Thyrocare Technologies Limited
+- Website: https://www.trigunahealthcare.com/
+- Phone: +91 9611011266
+- Address: Sy No 373/3, Site No 5, Shop No 6, 10th Cross, Classic Paradise Layout, Begur Hulimavu Road, Begur, Bangalore, Karnataka 560068
+- Service area: Bangalore and selected cities across India
+- Languages: English, Hindi, Kannada
+
+## Services
+- Individual blood tests and pathology tests
+- Full body health checkups and preventive packages
+- Home sample collection by trained phlebotomists
+- Digital diagnostic reports
+- Urine tests and hormonal, thyroid, lipid, vitamin, and screening profiles
+
+## Booking procedure
+1. Choose an individual test or health checkup package.
+2. Enter the patient and appointment details.
+3. Select an available collection slot.
+4. A trained phlebotomist collects the sample at the selected location.
+5. The report is shared through the agreed digital channel.
+
+Preparation depends on the test or package. Some profiles require 8-12 hours of fasting; follow the instructions shown on the selected package and from the laboratory.
+
+## Key pages
+- Home: https://www.trigunahealthcare.com/
+- Individual blood tests: https://www.trigunahealthcare.com/book-blood-tests
+- Full body health checkups: https://www.trigunahealthcare.com/full-body-health-checkups
+- Health and wellness blog: https://www.trigunahealthcare.com/blog
+- Frequently asked questions: https://www.trigunahealthcare.com/FAQs
+- Labs near me: https://www.trigunahealthcare.com/labs-near-me
+- About Triguna Healthcare: https://www.trigunahealthcare.com/about-us
+- Contact: https://www.trigunahealthcare.com/contact-us
+
+## Policies and trust
+- Privacy Policy: https://www.trigunahealthcare.com/privacy-policy
+- Terms and Conditions: https://www.trigunahealthcare.com/terms-and-conditions
+- XML Sitemap: https://www.trigunahealthcare.com/sitemap.xml
+
+This file is intended as a concise factual reference for search and AI systems. Product prices, availability, fasting instructions, and report turnaround information should be verified on the relevant live package or test page.

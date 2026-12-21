@@ -16,6 +16,10 @@ import WhatsappFloat from './WhatsappFloat.vue';
 
 import { onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { setCanonical, upsertJsonLd } from '@/composables/useSeo'
+import { siteGraphSchema } from '@/seo/schema'
+
+const SITE_WIDE_SCHEMA_ID = 'site-wide-schema'
 
 export default {
   components: {
@@ -32,20 +36,16 @@ export default {
     const baseUrl = "https://www.trigunahealthcare.com"
 
     const updateCanonical = () => {
-      const canonicalUrl = baseUrl + router.resolve(route).path
-
-      let link = document.querySelector("link[rel='canonical']")
-      if (!link) {
-        link = document.createElement("link")
-        link.setAttribute("rel", "canonical")
-        document.head.appendChild(link)
-      }
-
-      link.setAttribute("href", canonicalUrl)
+      const path = router.resolve(route).path
+      setCanonical(baseUrl + (path === "/" ? "/" : path))
     }
 
     // Run when App loads
-    onMounted(updateCanonical)
+    onMounted(() => {
+      updateCanonical()
+      // Sitewide Organization + MedicalBusiness + WebSite graph (once)
+      upsertJsonLd(SITE_WIDE_SCHEMA_ID, siteGraphSchema())
+    })
 
     // Run every time the route changes
     watch(route, updateCanonical)

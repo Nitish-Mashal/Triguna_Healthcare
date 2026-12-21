@@ -2,6 +2,17 @@
     <div>
         <div class="container">
             <div v-if="!isLoading && packageData" class="py-4 row">
+                <div class="col-12 mb-3">
+                    <h1 class="text-3xl font-bold bold-test-color">
+                        {{ packageData.name1 }}<span v-if="packageData.number_of_test > 0"> - {{ packageData.number_of_test }} Tests</span>
+                    </h1>
+                    <p class="mt-2 text-base text-gray-700">
+                        <strong>Direct answer:</strong>
+                        {{ packageData.name1 }} is available for booking with doorstep sample collection.
+                        The current offer price is ₹{{ packageData.discounted_price }}, and sample requirements depend on the tests included.
+                        Check the fasting instructions before scheduling your appointment.
+                    </p>
+                </div>
 
                 <!-- ⭐ MOBILE PRICE CARD (TOP) -->
                 <div class="col-12 d-block d-md-none mb-3">
@@ -280,6 +291,8 @@ import axios from "axios";
 import { useRoute, useRouter } from "vue-router";
 import { useCartStore } from "@/stores/cartStore";
 import MostBookedHealthCheckups from "../Home/MostBookedHealthCheckups.vue";
+import { upsertJsonLd, removeJsonLd } from "@/composables/useSeo";
+import { productOfferSchema, howToSchema } from "@/seo/schema";
 
 
 const route = useRoute();   // inside component
@@ -358,6 +371,8 @@ const fetchPackageDetails = async () => {
 
         await nextTick();
         updatePageSEO(pkg);
+        upsertJsonLd("package-offer-schema", productOfferSchema(pkg));
+        upsertJsonLd("package-howto-schema", howToSchema(pkg.name1, parsedBookingProcedure.value));
     } catch (error) {
         console.error(error);
         router.replace({ name: "NotFound" }); // fallback on error
@@ -391,4 +406,10 @@ const updateMeta = (key, content, attr = "name") => {
 
 onMounted(fetchPackageDetails);
 watch(() => route.params.url, fetchPackageDetails);
+watch(packageData, (pkg) => {
+    if (!pkg) {
+        removeJsonLd("package-offer-schema");
+        removeJsonLd("package-howto-schema");
+    }
+});
 </script>

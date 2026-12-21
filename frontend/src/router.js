@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { applySeo, setRobots, upsertJsonLd, removeJsonLd } from "@/composables/useSeo";
+import { breadcrumbSchema } from "@/seo/schema";
 
 const routes = [
   {
@@ -202,6 +204,10 @@ const routes = [
     name: "ThankYou",
     component: () => import("@/thankyou.vue"),
   },
+  { path: "/cartpage", redirect: "/CartPage" },
+  { path: "/faqs", redirect: "/FAQs" },
+  { path: "/applyjob", redirect: "/ApplyJob" },
+  { path: "/careers", redirect: "/Careers" },
 
   // Catch All 404 | This should be the last route always
   {
@@ -219,32 +225,79 @@ const router = createRouter({
   },
 });
 
-// ✅ Global hook to set title and meta description
-router.beforeEach((to, from, next) => {
-  // Set document title
-  document.title = to.meta.title || "Blood Test Near Me";
+function humanize(segment) {
+  return decodeURIComponent(segment)
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
-  // Update or create <meta name="description">
-  const metaDescription = document.querySelector("meta[name='description']");
-  if (metaDescription) {
-    metaDescription.setAttribute(
-      "content",
+// Build breadcrumb items from the current route
+function buildBreadcrumb(route) {
+  const items = [{ name: "Home", url: "/" }];
+  const segs = route.path.split("/").filter(Boolean);
+  if (!segs.length) return items;
+
+  const first = segs[0];
+
+  if (first === "blogdetails") {
+    items.push({ name: "Blog", url: "/blog" });
+    if (segs[1]) items.push({ name: humanize(segs[1]), url: route.path });
+    return items;
+  }
+  if (first === "address") {
+    items.push({ name: "Labs Near Me", url: "/labs-near-me" });
+    if (segs[1]) items.push({ name: humanize(segs[1]), url: route.path });
+    return items;
+  }
+  if (first === "book" && segs[1]) {
+    items.push({ name: humanize(segs[1]), url: `/${segs[1]}` });
+    items.push({ name: "Book", url: route.path });
+    return items;
+  }
+  if (first === "city" && segs[1]) {
+    items.push({ name: humanize(segs[1]), url: route.path });
+    return items;
+  }
+  if (first === "full-body-health-checkups") {
+    items.push({
+      name: "Full Body Health Checkups",
+      url: "/full-body-health-checkups",
+    });
+    if (segs[1]) items.push({ name: humanize(segs[1]), url: route.path });
+    return items;
+  }
+
+  items.push({ name: humanize(first), url: route.path });
+  return items;
+}
+
+// ✅ Global hook to set title, meta, canonical, OG/Twitter and breadcrumb schema
+router.beforeEach((to, from, next) => {
+  applySeo({
+    title: to.meta.title || "Blood Test Near Me",
+    description:
       to.meta.description ||
-      "Book affordable blood tests and health checkups at home."
-    );
+      "Book affordable blood tests and health checkups at home.",
+    canonical: to.path,
+  });
+
+  if (to.name === "NotFound") {
+    setRobots("noindex, follow");
   } else {
-    const meta = document.createElement("meta");
-    meta.setAttribute("name", "description");
-    meta.setAttribute(
-      "content",
-      to.meta.description ||
-      "Book affordable blood tests and health checkups at home."
-    );
-    document.head.appendChild(meta);
+    setRobots("index, follow");
+  }
+
+  const crumbs = buildBreadcrumb(to);
+  if (crumbs.length > 1) {
+    upsertJsonLd("breadcrumb-schema", {
+      "@context": "https://schema.org",
+      ...breadcrumbSchema(crumbs),
+    });
+  } else {
+    removeJsonLd("breadcrumb-schema");
   }
 
   next();
 });
-
 
 export default router;

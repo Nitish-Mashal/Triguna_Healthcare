@@ -1,0 +1,33 @@
+# Triguna Healthcare
+
+> Triguna Healthcare is an official online partner of Thyrocare Technologies Limited,
+> offering blood tests, urine tests, full body health checks, and home blood sample
+> collection across India. Preventive health checkups and individual pathology lab
+> tests are booked online with doorstep sample collection and digital reports.
+
+Service areas: Bangalore (Bengaluru) and other cities across India.
+Contact: +91 9611011266
+Languages: English, Hindi, Kannada
+
+## What we offer
+- Full body health checkups (Aarogyam, Executive, Extensive, Diabetic profiles, etc.)
+- Individual blood tests (Thyroid, HbA1c, Lipid, Vitamin, Hormone, Cancer markers, etc.)
+- Home blood sample collection by certified phlebotomists
+- Digital reports via Thyrocare's central laboratory
+
+## Key pages
+- [Home](https://www.trigunahealthcare.com/): Book blood tests and full body health checkups with home sample collection.
+- [Book Blood Tests](https://www.trigunahealthcare.com/book-blood-tests): Browse and book individual pathology lab tests.
+- [Full Body Health Checkups](https://www.trigunahealthcare.com/full-body-health-checkups): Browse full body health checkup packages.
+- [Health & Wellness Blog](https://www.trigunahealthcare.com/blog): Guides on tests, wellness and diagnostics.
+- [FAQs](https://www.trigunahealthcare.com/FAQs): Common questions about booking, collection and reports.
+- [About Us](https://www.trigunahealthcare.com/about-us): About Triguna Healthcare and its Thyrocare partnership.
+- [Contact Us](https://www.trigunahealthcare.com/contact-us): Contact and support details.
+- [Labs Near Me](https://www.trigunahealthcare.com/labs-near-me): Diagnostic centers and collection locations.
+
+## Policies
+- [Privacy Policy](https://www.trigunahealthcare.com/privacy-policy)
+- [Terms & Conditions](https://www.trigunahealthcare.com/terms-and-conditions)
+
+## Sitemap
+- [XML Sitemap](https://www.trigunahealthcare.com/sitemap.xml)

@@ -22,6 +22,8 @@ website_route_rules = [
     {"from_route": "/downloads", "to_route": "/downloads"},
     {"from_route": "/sitemap.xml", "to_route": "/sitemap.xml"},
     {"from_route": "/robots.txt", "to_route": "/robots.txt"},
+    {"from_route": "/llms.txt", "to_route": "/llms.txt"},
+    {"from_route": "/llms-full.txt", "to_route": "/llms-full.txt"},
     {"from_route": "/files/<path:path>", "to_route": "/files/<path:path>"},
     {"from_route": "/backups", "to_route": "/backups"},
     {"from_route": "/version-info", "to_route": "/version-info"},

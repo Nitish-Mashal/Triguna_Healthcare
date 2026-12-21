@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+Disallow: /CartPage
+Disallow: /thank-you
+Disallow: /qrcodedata
+Disallow: /login
+Disallow: /logout
+Disallow: /app/
+Disallow: /api/
+Disallow: /desk
+
+# --- AI crawlers: allow discovery (see llms.txt) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.trigunahealthcare.com/sitemap.xml

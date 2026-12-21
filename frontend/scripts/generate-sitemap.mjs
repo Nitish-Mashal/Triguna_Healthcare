@@ -165,14 +165,33 @@ async function main() {
         return a.localeCompare(b);
     });
 
-    const urlEntries = sortedRoutes.map((route) => {
-        const loc = `${SITE_URL}${route}`;
-        return `  <url>\n    <loc>${loc}</loc>\n    <changefreq>${changefreqForRoute(route)}</changefreq>\n    <priority>${priorityForRoute(route)}</priority>\n  </url>`;
-    });
+    const lastmod = new Date().toISOString().slice(0, 10);
+    const createUrlset = (routes) => {
+        const urlEntries = routes.map((route) => {
+            const loc = `${SITE_URL}${route}`;
+            return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreqForRoute(route)}</changefreq>\n    <priority>${priorityForRoute(route)}</priority>\n  </url>`;
+        });
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries.join('\n')}\n</urlset>\n`;
+    };
 
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries.join('\n')}\n</urlset>\n`;
-    await fs.writeFile(OUTPUT_FILE, sitemap, 'utf8');
-    console.log(`Generated sitemap at ${OUTPUT_FILE}`);
+    const packages = sortedRoutes.filter((route) => route === '/book-blood-tests' || route.startsWith('/full-body-health-checkups') || route.startsWith('/book/') || (!route.startsWith('/blog') && !route.startsWith('/address') && !route.startsWith('/city') && route !== '/'));
+    const blogs = sortedRoutes.filter((route) => route === '/blog' || route.startsWith('/blogdetails'));
+    const locations = sortedRoutes.filter((route) => route.startsWith('/city') || route.startsWith('/address') || route === '/labs-near-me');
+
+    const splitFiles = [
+        ['sitemap-packages.xml', packages],
+        ['sitemap-blogs.xml', blogs],
+        ['sitemap-locations.xml', locations],
+    ];
+
+    const outputDir = path.dirname(OUTPUT_FILE);
+    for (const [fileName, routes] of splitFiles) {
+        await fs.writeFile(path.join(outputDir, fileName), createUrlset(routes), 'utf8');
+    }
+
+    const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${splitFiles.map(([fileName]) => `  <sitemap>\n    <loc>${SITE_URL}/${fileName}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`).join('\n')}\n</sitemapindex>\n`;
+    await fs.writeFile(OUTPUT_FILE, sitemapIndex, 'utf8');
+    console.log(`Generated sitemap index and split sitemaps in ${outputDir}`);
 }
 
 main().catch((error) => {

@@ -82,14 +82,14 @@ const homeSchema = {
         {
             "@type": "Organization",
 
-            "@id": "https://trigunahealthcare.com/#organization",
+            "@id": "https://www.trigunahealthcare.com/#organization",
 
             "name": "Triguna Healthcare",
 
             "alternateName":
                 "Triguna Healthcare Online Pathology & Online Diagnostics Services",
 
-            "url": "https://trigunahealthcare.com/",
+            "url": "https://www.trigunahealthcare.com/",
 
             "logo":
                 "https://www.trigunahealthcare.com/assets/triguna_healthcare/Thyrocare.png",
@@ -144,9 +144,9 @@ const homeSchema = {
         {
             "@type": "WebSite",
 
-            "@id": "https://trigunahealthcare.com/#website",
+            "@id": "https://www.trigunahealthcare.com/#website",
 
-            "url": "https://trigunahealthcare.com/",
+            "url": "https://www.trigunahealthcare.com/",
 
             "name": "Triguna Healthcare",
 
@@ -155,7 +155,7 @@ const homeSchema = {
 
             "publisher": {
                 "@id":
-                    "https://trigunahealthcare.com/#organization"
+                    "https://www.trigunahealthcare.com/#organization"
             }
         },
 
@@ -167,9 +167,9 @@ const homeSchema = {
         {
             "@type": "WebPage",
 
-            "@id": "https://trigunahealthcare.com/#webpage",
+            "@id": "https://www.trigunahealthcare.com/#webpage",
 
-            "url": "https://trigunahealthcare.com/",
+            "url": "https://www.trigunahealthcare.com/",
 
             "name":
                 "Triguna Healthcare - Online Health Checkups & Blood Tests",
@@ -179,12 +179,12 @@ const homeSchema = {
 
             "isPartOf": {
                 "@id":
-                    "https://trigunahealthcare.com/#website"
+                    "https://www.trigunahealthcare.com/#website"
             },
 
             "about": {
                 "@id":
-                    "https://trigunahealthcare.com/#organization"
+                    "https://www.trigunahealthcare.com/#organization"
             }
         },
 
@@ -196,7 +196,7 @@ const homeSchema = {
         {
             "@type": "FAQPage",
 
-            "@id": "https://trigunahealthcare.com/#faq",
+            "@id": "https://www.trigunahealthcare.com/#faq",
 
             "mainEntity": [
                 {
@@ -251,7 +251,7 @@ const homeSchema = {
         {
             "@type": "Service",
 
-            "@id": "https://trigunahealthcare.com/#service",
+            "@id": "https://www.trigunahealthcare.com/#service",
 
             "name":
                 "Online Pathology and Diagnostic Services",
@@ -268,7 +268,7 @@ const homeSchema = {
 
             "provider": {
                 "@id":
-                    "https://trigunahealthcare.com/#organization"
+                    "https://www.trigunahealthcare.com/#organization"
             },
 
             "areaServed": {
